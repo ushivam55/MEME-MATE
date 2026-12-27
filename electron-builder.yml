@@ -1,0 +1,30 @@
+appId: com.mememate.desktop
+productName: MEME.MATE
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - assets/**/*
+  - node_modules/sql.js/dist/sql-wasm.wasm
+  - "!**/*.map"
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+extraResources:
+  - from: assets/memes
+    to: memes
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MEME.MATE
